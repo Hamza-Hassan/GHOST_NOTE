@@ -1,0 +1,199 @@
+/* 1. Global Reset & Dark Theme */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Patrick Hand', cursive; }
+
+body {
+    background: #121212;
+    /* Create a colorful mesh gradient background */
+    background-image: radial-gradient(circle at 10% 20%, rgba(98, 48, 226, 0.4) 0%, transparent 50%),
+                      radial-gradient(circle at 90% 80%, rgba(24, 203, 194, 0.4) 0%, transparent 50%);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 2. Header Styling */
+header {
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+header h1 {
+    font-size: 3rem;
+    text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+/* 3. The Wall (Masonry Layout) */
+.wall {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    padding-bottom: 100px; /* Space for the footer input */
+}
+
+/* 4. THE PRO TIP: Glassmorphism Notes */
+.note {
+    width: 250px;
+    padding: 20px;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    position: relative;
+    
+    /* The Glass Effect */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    
+    transition: transform 0.3s ease;
+}
+
+/* Hover Effect: Lifts the note up */
+.note:hover {
+    transform: scale(1.05) rotate(0deg) !important; /* Overrides the PHP random rotation */
+    z-index: 100;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    cursor: default;
+}
+
+/* Note Color Variants (Semi-transparent) */
+.glass-blue { background: rgba(66, 135, 245, 0.15); }
+.glass-pink { background: rgba(245, 66, 170, 0.15); }
+.glass-green { background: rgba(66, 245, 147, 0.15); }
+.glass-purple { background: rgba(158, 66, 245, 0.15); }
+
+/* 5. Custom Scrollbar (Pro Tip #2) */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #121212; }
+::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
+
+/* 6. Floating Input Bar & The "Aurora" Glow */
+.fab-container {
+    position: fixed;
+    bottom: 30px; /* Raised slightly so we can see the glow underneath */
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 20px;
+    pointer-events: none; /* Allows clicking through the empty space around the bar */
+    z-index: 1000;
+}
+
+/* The Wrapper for the form - keeps the glow and form together */
+form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    background: rgba(35, 35, 35, 0.95); /* Deep dark grey, almost black */
+    border-radius: 50px; /* Makes it a perfect pill shape */
+    padding: 8px; /* Space between the edge and the input/button */
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6); /* Deep shadow for depth */
+    pointer-events: auto; /* Re-enable clicking for the form */
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Subtle border */
+}
+
+/* THE "PRETTY" GLOW AREA (Aurora Effect) */
+form::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: linear-gradient(45deg, #ff00cc, #333399, #00dbde, #fc00ff);
+    z-index: -1; /* Puts it behind the dark bar */
+    filter: blur(30px); /* This creates the glowing fog effect */
+    opacity: 0.7; /* Adjust brightness of the glow here */
+    border-radius: 50px;
+    animation: glowMove 5s infinite alternate; /* Optional: Makes the colors shift slowly */
+}
+
+/* Input Styling */
+input {
+    flex: 1; /* Takes up all available space */
+    background: transparent;
+    border: none;
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    color: #e0e0e0;
+    outline: none;
+}
+
+input::placeholder {
+    color: #888;
+}
+
+/* The POST Button */
+button {
+    background: linear-gradient(90deg, #ff00cc, #9d4db6); /* Pink/Purple Gradient */
+    color: white;
+    border: none;
+    border-radius: 40px; /* Pill shape */
+    padding: 12px 35px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 0, 204, 0.5); /* Inner glow for the button */
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05); /* Slight zoom on hover */
+    box-shadow: 0 0 25px rgba(255, 0, 204, 0.8);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Optional Animation for the glow */
+@keyframes glowMove {
+    0% { filter: blur(30px) hue-rotate(0deg); }
+    100% { filter: blur(30px) hue-rotate(40deg); }
+}
+
+/* Micro-interaction (Pro Tip #3) */
+button:active {
+    transform: scale(0.95);
+}
+
+/* Container for the button at the bottom of the card */
+.interactions {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end; /* Pushes heart to the right */
+}
+
+.heart-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 20px;
+    padding: 5px 12px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy effect */
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.heart-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* When the JavaScript adds this class, the heart turns red */
+.heart-btn.liked {
+    color: #ff4757; /* Bright Red */
+    background: white;
+    box-shadow: 0 0 10px #ff4757;
+    transform: scale(1.1);
+}
